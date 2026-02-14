@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для тебя 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ffd6ec, #ffe6f7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Летающие сердечки */
+.heart {
+    position: absolute;
+    color: #ff4da6;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) scale(1);
+        opacity: 0;
+    }
+    50% { opacity: 1; }
+    100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Контейнер открытки */
+.card-container {
+    perspective: 1000px;
+}
+
+.card {
+    width: 320px;
+    height: 420px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1.5s;
+    cursor: pointer;
+}
+
+.card.open {
+    transform: rotateY(180deg);
+}
+
+.front, .inside {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(255,105,180,0.4);
+}
+
+/* Передняя часть */
+.front {
+    background: linear-gradient(135deg, #ff9ecf, #ff66b2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 24px;
+}
+
+/* Внутренняя часть */
+.inside {
+    background: white;
+    transform: rotateY(180deg);
+    padding: 25px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+/* Анимация текста */
+.text {
+    opacity: 0;
+    animation: fadeIn 3s ease forwards;
+    animation-delay: 1s;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+h2 {
+    color: hotpink;
+    text-align: center;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+.highlight {
+    display: block;
+    background: linear-gradient(90deg, #ffb6e6, #ffcce6);
+    padding: 10px;
+    border-radius: 15px;
+    font-weight: bold;
+    color: #d10073;
+    box-shadow: 0 0 15px rgba(255,105,180,0.6);
+    animation: glow 2s infinite alternate;
+}
+
+.highlight2 {
+    display: block;
+    background: linear-gradient(90deg, #ffd6f5, #ffe6fa);
+    padding: 12px;
+    border-radius: 15px;
+    font-weight: bold;
+    color: #b30086;
+    box-shadow: 0 0 20px rgba(255,105,180,0.8);
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 10px rgba(255,105,180,0.5); }
+    to { box-shadow: 0 0 25px rgba(255,20,147,1); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Сердечки -->
+<script>
+for (let i = 0; i < 25; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+    document.body.appendChild(heart);
+}
+</script>
+
+<div class="card-container">
+    <div class="card" onclick="this.classList.toggle('open')">
+
+        <div class="front">
+            Нажми, чтобы открыть 💌
+        </div>
+
+        <div class="inside">
+         <div class="text">
+    <h2>Жаным 💕💖💗</h2>
+    <p>
+        Жаным, поздравляю тебя с 14 февраля 💘💞💓💗💖<br><br>
+
+        Спасибо тебе за то, что ты появилась в моей жизни 💕<br><br>
+
+        Я очень рад, что ты появилась в моей жизни  
+        и дала мне понять, что такое любовь,  
+        дала мне почувствовать себя любимым 💖<br><br>
+
+        Спасибо тебе за твою любовь, ласку, заботу и поддержку 💗<br><br>
+
+        Как ты появилась в моей жизни,  
+        я начал очень стараться и начал становиться лучше ради тебя,  
+        принцесса моя 👑💕<br><br>
+
+        <span class="highlight">
+        Будь со мной всегда, пожалуйста 💞  
+        Я готов отдать тебе всю свою любовь, ласку, заботу и поддержку 💖  
+        Я буду с тобой всегда, что бы ни случилось 💗
+        </span>
+        <br><br>
+
+        Знай, что для меня ты навсегда останешься  
+        самой лучшей, самой милой, самой идеальной  
+        и самой красивой, Жаным сол 💕✨<br><br>
+
+        <span class="highlight2">
+        Давай мы навсегда будем вместе  
+        и обязательно пройдём всё, что стоит на нашем пути 💌💖
+        </span>
+        <br><br>
+
+        <strong style="font-size:18px; color:hotpink;">
+        Я тебя очень люблю 💌✨
+        </strong>
+		<br><br>
+
+<span class="final-message">
+Если ты дочитала до этого момента 💕  
+то с тебя поцелуй 😘  
+и ты должна меня погладить 😌💗
+</span>
+    </p>
+</div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для тебя 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: url("https://avatars.mds.yandex.net/i?id=ae52ff2edd04b07090bc2d6ee23053ee6d02f75f-6262780-images-thumbs&n=13") no-repeat center center/cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Розовая рамка */
+.card {
+    position: relative;
+    background: rgba(255, 182, 193, 0.6);
+    border: 4px solid rgba(255, 105, 180, 0.9);
+    border-radius: 35px;
+    padding: 40px;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(255,105,180,0.6);
+    overflow: hidden;
+}
+
+/* Сердечки внутри рамки */
+.heart {
+    position: absolute;
+    font-size: 18px;
+    color: #ff1493;
+    animation: float 5s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(120%) scale(1);
+        opacity: 0;
+    }
+    50% { opacity: 1; }
+    100% {
+        transform: translateY(-20%) scale(1.3);
+        opacity: 0;
+    }
+}
+
+/* Основная картинка */
+.main-img img {
+    width: 75%;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255,105,180,0.5);
+    animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Текст под картинкой */
+.love-text {
+    margin-top: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #d10073;
+    background: linear-gradient(90deg, #ffcce6, #ffe6f7);
+    padding: 10px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(255,105,180,0.6);
+}
+
+/* Кнопки */
+.buttons {
+    margin-top: 25px;
+}
+
+button {
+    padding: 15px 30px;
+    margin: 10px;
+    font-size: 18px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    background: rgba(255, 20, 147, 0.85);
+    color: white;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: rgba(255, 0, 128, 1);
+    transform: scale(1.1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <!-- Сердечки -->
+    <script>
+    for (let i = 0; i < 15; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+        document.querySelector(".card").appendChild(heart);
+    }
+    </script>
+
+    <!-- Новый рисунок -->
+    <div class="main-img">
+        <img src="https://avatars.mds.yandex.net/i?id=42e90def813c1e43b466722747fec3930f6d2b9e-9425828-images-thumbs&n=13">
+    </div>
+
+    <div class="love-text">
+        Выбирай)💖✨
+    </div>
+
+</div>
+
+<div class="buttons">
+    <button onclick="location.href='love.html'">Yes 💖💖</button>
+    <button onclick="location.href='love.html'">Yes 💕💕</button>
+</div>
+
+</body>
+</html>
+ 
